@@ -7,7 +7,20 @@ const subtract=(a,b)=>a-b; // Subtract arrow function
 const multiply=(a,b)=>a*b; // Multiply arrow function
 const divide=(a,b)=>a/b; // Divide arrow function
 
-console.log(add(2, 3));
-console.log(subtract(10, 5));
-console.log(multiply(4, 6));
-console.log(divide(20, 4));
+//Function to check the operator is '+', '-', '×', or '÷' then call the correct function?"
+const operate=(operator,num1,num2)=>{
+    if(operator === "+"){
+        return add(num1,num2);
+    }else if(operator === "-"){
+        return subtract(num1,num2);
+    }else if(operator === "*"){
+        return multiply(num1,num2);
+    }else if (operator === "/") {
+        return divide(num1, num2);
+    }else {
+        return "Invalid operator";
+    }
+}
+
+// Calculator display element
+
