@@ -5,3 +5,14 @@
     padding: 0;
     box-sizing: border-box;
 }
+
+/* Temporary borders for layout visualization */
+.calculator{
+    border: 2px solid black;
+}
+.display{
+    border: 2px solid red;
+}
+.buttons{
+    border: 2px solid blue;
+}
