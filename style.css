@@ -10,9 +10,26 @@
 .calculator{
     border: 2px solid black;
 }
-.display{
-    border: 2px solid red;
-}
 .buttons{
     border: 2px solid blue;
+}
+
+/* Center calculator on page */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Main calculator container */
+.calculator {
+    width: 400px;
+    border: 2px solid black;
+}
+
+/* Calculator display */
+.display{
+    height: 80px;
+    border: 2px solid red;
 }
