@@ -10,9 +10,7 @@
 .calculator{
     border: 2px solid black;
 }
-.buttons{
-    border: 2px solid blue;
-}
+
 
 /* Center calculator on page */
 body {
@@ -32,4 +30,14 @@ body {
 .display{
     height: 80px;
     border: 2px solid red;
+}
+
+/*Calculator buttons*/
+.buttons{
+    border: 2px solid blue;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+}
+button{
+    height: 70px;
 }
