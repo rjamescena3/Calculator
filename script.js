@@ -43,3 +43,9 @@ digitButtons.forEach(
         );
     }
 );
+
+//Clear Button
+const clearButton=document.querySelector(".clear");
+clearButton.addEventListener(
+    "click",()=>(display.textContent="0")
+);
