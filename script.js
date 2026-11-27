@@ -7,7 +7,7 @@ const subtract=(a,b)=>a-b; // Subtract arrow function
 const multiply=(a,b)=>a*b; // Multiply arrow function
 const divide=(a,b)=>a/b; // Divide arrow function
 
-//Function to check the operator is '+', '-', '×', or '÷' then call the correct function?"
+//Function to check the operator is "+", "-", "×", or "÷" then call the correct function?"
 const operate=(operator,num1,num2)=>{
     if(operator === "+"){
         return add(num1,num2);
@@ -24,4 +24,16 @@ const operate=(operator,num1,num2)=>{
 
 // Calculator display element
 const display=document.querySelector(".display");
-display.textContent="Hello";
+display.textContent="0";
+
+// All number buttons
+const digitButtons=document.querySelectorAll(".digit");
+digitButtons.forEach(
+    (button)=>{
+        button.addEventListener(
+            "click",()=>{
+                display.textContent=button.textContent;
+            }
+        );
+    }
+);
