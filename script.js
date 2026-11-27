@@ -33,7 +33,12 @@ digitButtons.forEach(
     (button)=>{
         button.addEventListener(
             "click",()=>{
-                display.textContent=button.textContent;
+                // Replace initial zero with first entered digit
+                if (display.textContent==="0") {
+                    display.textContent=button.textContent;
+                }else{
+                display.textContent=display.textContent+button.textContent;
+                }
             }
         );
     }
