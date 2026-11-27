@@ -23,4 +23,5 @@ const operate=(operator,num1,num2)=>{
 }
 
 // Calculator display element
-
+const display=document.querySelector(".display");
+display.textContent="Hello";
