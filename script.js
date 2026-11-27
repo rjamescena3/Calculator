@@ -1,6 +1,12 @@
 // Verify JavaScript is connected
 console.log("Calculator loaded!");
 
+// Calculator state
+let firstNumber = "";
+let currentOperator = "";
+let waitingForSecondNumber=false;
+let secondNumber="";
+
 // Basic calculator operations
 const add=(a,b)=>a+b; // Add arrow function
 const subtract=(a,b)=>a-b; // Subtract arrow function
@@ -33,6 +39,12 @@ digitButtons.forEach(
     (button)=>{
         button.addEventListener(
             "click",()=>{
+
+                if (waitingForSecondNumber) {
+                    display.textContent=button.textContent;
+                    waitingForSecondNumber=false;
+                    return;
+                }
                 // Replace initial zero with first entered digit
                 if (display.textContent==="0") {
                     display.textContent=button.textContent;
@@ -48,4 +60,46 @@ digitButtons.forEach(
 const clearButton=document.querySelector(".clear");
 clearButton.addEventListener(
     "click",()=>(display.textContent="0")
+);
+
+// Operator Buttons
+const operatorButtons=document.querySelectorAll(".operator");
+operatorButtons.forEach(
+    (button)=>{
+        button.addEventListener(
+            "click",()=>{
+                if (button.textContent==="+") {
+                    firstNumber=display.textContent;
+                    currentOperator="+";
+                    waitingForSecondNumber=true;
+                    display.textContent=currentOperator;
+                }else if(button.textContent==="-"){
+                    firstNumber=display.textContent;
+                    currentOperator="-";
+                    waitingForSecondNumber=true;
+                    display.textContent=currentOperator;
+                }else if(button.textContent==="x"){
+                    firstNumber=display.textContent;
+                    currentOperator="*";
+                    waitingForSecondNumber=true;
+                    display.textContent="x";
+                }else if(button.textContent==="÷"){
+                    firstNumber=display.textContent;
+                    currentOperator="/";
+                    waitingForSecondNumber=true;
+                    display.textContent="÷";
+                }
+            }
+        )
+    }
+);
+
+//Equal Button
+const equalButton = document.querySelector(".equal");
+equalButton.addEventListener(
+    "click",()=>{
+        secondNumber=display.textContent;
+        const result=operate(currentOperator,Number(firstNumber),Number(secondNumber));
+        display.textContent=result;
+    }
 );
