@@ -28,6 +28,7 @@ display.textContent="0";
 
 // All number buttons
 const digitButtons=document.querySelectorAll(".digit");
+// Display clicked digit on calculator screen
 digitButtons.forEach(
     (button)=>{
         button.addEventListener(
