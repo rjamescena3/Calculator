@@ -79,27 +79,10 @@ operatorButtons.forEach(
     (button)=>{
         button.addEventListener(
             "click",()=>{
-                if (button.textContent==="+") {
-                    firstNumber=display.textContent;
-                    currentOperator="+";
-                    waitingForSecondNumber=true;
-                    display.textContent=currentOperator;
-                }else if(button.textContent==="-"){
-                    firstNumber=display.textContent;
-                    currentOperator="-";
-                    waitingForSecondNumber=true;
-                    display.textContent=currentOperator;
-                }else if(button.textContent==="x"){
-                    firstNumber=display.textContent;
-                    currentOperator="*";
-                    waitingForSecondNumber=true;
-                    display.textContent="x";
-                }else if(button.textContent==="÷"){
-                    firstNumber=display.textContent;
-                    currentOperator="/";
-                    waitingForSecondNumber=true;
-                    display.textContent="÷";
-                }
+                firstNumber=display.textContent;
+                currentOperator=button.textContent;
+                waitingForSecondNumber=true;
+                display.textContent=currentOperator;
             }
         )
     }
