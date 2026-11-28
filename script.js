@@ -84,9 +84,10 @@ operatorButtons.forEach(
                 if (currentOperator !== "" && !waitingForSecondNumber) {
                    const result = operate(
                    currentOperator,Number(firstNumber),Number(display.textContent));
+                   
+                 display.textContent = result;
 
                  // Store intermediate result for chained calculations
-                 display.textContent = result;
                  firstNumber = result;
                 }
                 
