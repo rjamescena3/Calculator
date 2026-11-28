@@ -79,10 +79,21 @@ operatorButtons.forEach(
     (button)=>{
         button.addEventListener(
             "click",()=>{
+
+                // Check for a pending calculation
+                if (currentOperator !== "" && !waitingForSecondNumber) {
+                   const result = operate(
+                   currentOperator,Number(firstNumber),Number(display.textContent));
+
+                 // Store intermediate result for chained calculations
+                 display.textContent = result;
+                 firstNumber = result;
+                }
+                
+
                 firstNumber=display.textContent;
                 currentOperator=button.textContent;
                 waitingForSecondNumber=true;
-                display.textContent=currentOperator;
             }
         )
     }
