@@ -11,7 +11,13 @@ let secondNumber="";
 const add=(a,b)=>a+b; // Add arrow function
 const subtract=(a,b)=>a-b; // Subtract arrow function
 const multiply=(a,b)=>a*b; // Multiply arrow function
-const divide=(a,b)=>a/b; // Divide arrow function
+const divide=(a,b)=>{ // Divide arrow function
+    if (b === 0) {
+    return "Error";
+    }
+
+return a / b;
+}; 
 
 //Function to check the operator is "+", "-", "×", or "÷" then call the correct function?"
 const operate=(operator,num1,num2)=>{
@@ -56,10 +62,15 @@ digitButtons.forEach(
     }
 );
 
-//Clear Button
+// Reset calculator state and display
 const clearButton=document.querySelector(".clear");
-clearButton.addEventListener(
-    "click",()=>(display.textContent="0")
+clearButton.addEventListener("click", () => {
+    display.textContent = "0";
+    firstNumber = "";
+    secondNumber = "";
+    currentOperator = "";
+    waitingForSecondNumber = false;
+   }
 );
 
 // Operator Buttons
