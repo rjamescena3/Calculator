@@ -95,5 +95,8 @@ equalButton.addEventListener(
         secondNumber=display.textContent;
         const result=operate(currentOperator,Number(firstNumber),Number(secondNumber));
         display.textContent=result;
+        
+        // Store result for the next calculation
+        firstNumber = result;
     }
 );
