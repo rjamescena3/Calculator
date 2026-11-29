@@ -128,5 +128,8 @@ equalButton.addEventListener(
         
         // Store result for the next calculation
         firstNumber = result;
+        
+        // Clear operator after completing calculation
+        currentOperator = "";
     }
 );
