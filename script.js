@@ -45,6 +45,10 @@ digitButtons.forEach(
     (button)=>{
         button.addEventListener(
             "click",()=>{
+                if (display.textContent === "Error") {
+    display.textContent = button.textContent;
+    return;
+}
 
                 if (waitingForSecondNumber) {
                     display.textContent=button.textContent;
@@ -104,9 +108,11 @@ operatorButtons.forEach(
 const equalButton = document.querySelector(".equal");
 equalButton.addEventListener(
     "click",()=>{
+        // Prevent calculation if second number has not been entered
         if (waitingForSecondNumber) {
-    return;
-}
+             return;
+        }
+
         secondNumber=display.textContent;
         const result=operate(currentOperator,Number(firstNumber),Number(secondNumber));
         display.textContent=result;
