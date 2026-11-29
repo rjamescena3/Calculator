@@ -45,10 +45,19 @@ digitButtons.forEach(
     (button)=>{
         button.addEventListener(
             "click",()=>{
+
+                // Start a new calculation after an error
                 if (display.textContent === "Error") {
-    display.textContent = button.textContent;
-    return;
-}
+                   display.textContent = button.textContent;
+
+                   // Reset calculator state after an error
+                   firstNumber = "";
+                   secondNumber = "";
+                   currentOperator = "";
+                   waitingForSecondNumber = false;
+                   return;
+                }
+
 
                 if (waitingForSecondNumber) {
                     display.textContent=button.textContent;
