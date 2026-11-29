@@ -104,6 +104,9 @@ operatorButtons.forEach(
 const equalButton = document.querySelector(".equal");
 equalButton.addEventListener(
     "click",()=>{
+        if (waitingForSecondNumber) {
+    return;
+}
         secondNumber=display.textContent;
         const result=operate(currentOperator,Number(firstNumber),Number(secondNumber));
         display.textContent=result;
