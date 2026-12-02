@@ -128,8 +128,36 @@ equalButton.addEventListener(
         
         // Store result for the next calculation
         firstNumber = result;
-        
+
         // Clear operator after completing calculation
         currentOperator = "";
     }
 );
+
+// Decimal button
+const decimalButton = document.querySelector(".decimal");
+decimalButton.addEventListener("click", () => {
+
+    // Prevent multiple decimal points in the same number 
+    if (display.textContent.includes(".")) {
+        return;
+    }
+
+    // Append decimal point to the current number
+    display.textContent=display.textContent+".";
+});
+
+//Back-Space-Button
+const backSpaceButton=document.querySelector(".backspace");
+backSpaceButton.addEventListener(
+    "click",()=>{
+        display.textContent=display.textContent.slice(0,-1);
+        
+        // If the display is empty after backspace, reset it to "0"
+        if(display.textContent===""){
+            display.textContent="0";
+        }
+    }
+
+);
+
